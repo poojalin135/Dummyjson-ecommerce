@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+    <title>All Products</title>
+</head>
+<body class="bg-black text-white">
+    <header class="flex items-center justify-between p-6 border-b border-zinc-800"> 
+        <h1 class="font-bold text-xl">E-commerce</h1> 
+        <nav class="flex gap-6">
+            <a href="index.html" class="hover:text-blue-400 transition-colors">Home</a>
+            <a href="product.html" class="text-blue-400 font-semibold">Products</a>
+            <a href="#" class="hover:text-blue-400 transition-colors">Contact</a>
+            <a href="#" class="hover:text-blue-400 transition-colors">About</a>
+        </nav>
+        <div class="flex gap-2">
+            <button class="bg-white text-black px-4 py-2 rounded-lg text-sm font-semibold">Login</button>
+            <button class="bg-blue-500 text-white px-4 py-2 rounded-lg text-sm font-semibold">Sign up</button>
+        </div>
+    </header>
+
+    <main class="p-6">
+        <h1 class="text-3xl font-bold mb-6">All Products</h1>
+        <div id="product-list" class="flex flex-col gap-4"></div>
+    </main>
+
+    <script>
+        async function loadAllProducts() {
+            let res = await fetch("https://dummyjson.com/products");
+            let { products } = await res.json();
+            let container = document.getElementById('product-list');
+
+            products.forEach(function(item) {
+                container.innerHTML += `
+                    <div class="flex items-center gap-6 bg-zinc-900 rounded-xl p-4 hover:bg-zinc-800 transition-colors">
+                        <img src="${item.thumbnail}" alt="${item.title}" class="w-24 h-24 object-cover rounded-lg flex-shrink-0">
+                        <div class="flex-1">
+                            <h2 class="text-lg font-semibold">${item.title}</h2>
+                            <p class="text-zinc-400 text-sm mt-1">${item.description}</p>
+                        </div>
+                        <div class="flex flex-col items-end gap-2 flex-shrink-0">
+                            <span class="text-2xl font-bold text-blue-400">$${item.price}</span>
+                            
+                            <button class="bg-blue-500 hover:bg-blue-600 px-4 py-2 rounded-lg text-sm font-semibold transition-colors">Buy Now</button>
+                        </div>
+                    </div>
+                `;
+            });
+        }
+
+        loadAllProducts();
+    </script>
+</body>
+</html>
