@@ -1,0 +1,64 @@
+<!-- <!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+    <script src="./script.js" defer></script>
+    <title>Document</title>
+</head>
+<body class="bg-black text-white">
+    <header class="flex items-center justify-between p-6"> 
+        <h1 class="font-bold">E-commerce</h1> 
+        <nav  class="flex gap-3">
+            <a href="#"> Home</a>
+            <a href="#"> Product</a>
+            <a href="#"> Contact</a>
+            <a href="#"> About</a>
+
+        </nav>
+        <div>
+            <button class="bg-white text-black px-4 py-2 rounded-lg text-sm font-semibold">Login</button>
+            <button class="bg-white text-black px-4 py-2 rounded-lg text-sm font-semibold">Sign up</button>
+        </div>
+    </header>
+    <main>
+        <h1 class="text-2xl font-bold"> Explore top product</h1>
+        <div id="container" class="py-4 flex gap-4 flex-wrap">
+            
+        </div>
+    </main>
+    
+</body>
+</html> -->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+    <script src="./script.js" defer></script>
+    <title>E-Commerce Store</title>
+</head>
+<body class="bg-black text-white">
+    <header class="flex items-center justify-between p-6 border-b border-zinc-800">
+        <h1 class="font-bold text-xl tracking-wide">E-commerce</h1>
+        <nav class="flex gap-6">
+            <a href="index.html" class="hover:text-blue-400 transition-colors">Home</a>
+            <a href="product.html" class="hover:text-blue-400 transition-colors">Products</a>
+            <a href="#" class="hover:text-blue-400 transition-colors">Contact</a>
+            <a href="#" class="hover:text-blue-400 transition-colors">About</a>
+        </nav>
+        <div class="flex gap-2">
+            <button class="bg-white text-black px-4 py-2 rounded-lg text-sm font-semibold hover:bg-gray-200 transition-colors">Login</button>
+            <button class="bg-white text-black px-4 py-2 rounded-lg text-sm font-semibold hover:bg-blue-600 transition-colors">Sign up</button>
+        </div>
+    </header>
+
+    <main class="p-6">
+        <h1 class="text-3xl font-bold mb-8">Explore Top Products</h1>
+        <!-- Category sections will be injected here by script.js -->
+        <div id="categories-container"></div>
+    </main>
+</body>
+</html>
